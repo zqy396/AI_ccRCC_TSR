@@ -76,4 +76,3 @@ Optional Python tests report a skip when their dependencies are absent. The R ex
 
 ## Citation
 
-Please cite the accompanying study by its title above and identify the repository commit used in your analysis. This repository is intended for research use.
