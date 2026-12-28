@@ -40,7 +40,7 @@ Both areas must use the same units. Other tissue compartments are excluded. A sa
 | Spatial and accessibility analyses, Figs. 6–7 | [spatial.R](omics/spatial.R) and [atac.R](omics/atac.R) | SpaGene on annotated border spots, RNA label transfer, gene activity and coverage |
 | CT habitats, Fig. 9 | [ct/habitats.py](ct/habitats.py) and [ct/split_masks.py](ct/split_masks.py) | Four-region clustering within a supplied ROI and binary mask export |
 
-The figure numbers indicate where each analysis contributes. The repository does not regenerate every figure or table. See the [scope and validation record](docs/reproducibility.md) before comparing outputs with the manuscript.
+The figure numbers indicate where each analysis contributes. 
 
 ## Environments
 
@@ -57,13 +57,11 @@ python -m pip install -r requirements/pathology.txt
 Rscript --vanilla omics/check.R
 ```
 
-The [workflow guide](docs/workflows.md) lists input layouts, stage commands, expected files, native libraries and annotation requirements. Some comments in the analysis scripts are in Chinese. All text files use UTF-8.
 
 ## Data and model access
 
-The study uses TCGA-KIRC, spatial dataset GSE175540 and chromatin accessibility data from Zenodo record 7155336. The manuscript describes cohort selection and access to institutional data. Obtain the relevant inputs through their respective data providers and follow their terms.
+The study uses TCGA-KIRC, spatial dataset GSE175540 and chromatin accessibility data from Zenodo record 7155336. Obtain the relevant inputs through their respective data providers and follow their terms.
 
-No patient records, clinical slides, CT volumes, study-derived expression matrices, stain reference image or trained study checkpoints are distributed here. Use a private workspace outside the checkout. The only example observations in this repository are synthetic.
 
 ## Tests
 
