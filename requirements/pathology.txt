@@ -1,0 +1,14 @@
+# Suggested environment for the research scripts. No historical lockfile was supplied.
+numpy>=1.23,<1.24
+pandas<2.3
+Pillow
+matplotlib<3.10
+opencv-python-headless<4.12
+openslide-python
+scikit-learn>=1.2,<1.6
+torch
+torchvision
+tqdm
+staintools
+# Vahadane also needs a working spams module. See docs/workflows.md.
+# umap-learn is optional for the alternative UMAP branch.

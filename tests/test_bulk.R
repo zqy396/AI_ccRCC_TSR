@@ -1,0 +1,13 @@
+# Use only temporary synthetic data.
+workspace <- tempfile("tsr-test-")
+in_dir <- file.path(workspace, "inputs", "bulk")
+dir.create(in_dir, recursive = TRUE)
+expr <- data.frame(Ensembl_ID = c("id1", "id2"), matrix(rep(c(5, 0), 10), nrow = 2))
+mapping <- data.frame(id = c("id1", "id2"), gene = c("example1", "example2"))
+write.table(expr, file.path(in_dir, "expression.tsv"), sep = "\t", row.names = FALSE, quote = FALSE)
+write.table(mapping, file.path(in_dir, "gene_map.tsv"), sep = "\t", row.names = FALSE, quote = FALSE)
+status <- system2(file.path(R.home("bin"), "Rscript"), c("--vanilla", "omics/run.R", "kirc_expression", shQuote(workspace)))
+stopifnot(status == 0)
+res <- readRDS(file.path(workspace, "results", "bulk", "sample_by_gene.rds"))
+stopifnot(identical(dim(res), c(10L, 1L)), all(res == 5), colnames(res) == "example1")
+cat("Bulk expression smoke test passed.\n")
